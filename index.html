@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Multas - Detran</title>
+    <style>
+        
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        #velocidade-input {
+            width: 100px;
+            padding: 5px;
+            font-size: 1em;
+            text-align: right;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 5px 10px;
+            font-size: 1em;
+            cursor: pointer;
+            border: 1px solid #333;
+            background-color: #eee;
+        }
+
+        #resultado p {
+            margin-top: 10px;
+            font-size: 1.1em;
+        }
+
+        #velocidade-atual {
+            font-weight: bold;
+        }
+
+        .multado {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Sistema de Multas - Detran</h1>
+
+    <p>
+        Velocidade do veículo: 
+        <input type="number" name="velocidade" id="velocidade-input" value="100"> 
+        Km/h
+        <button onclick="verificarVelocidade()">Verificar</button>
+    </p>
+
+    <div id="resultado">
+        </div>
+
+    <script>
+        function verificarVelocidade() {
+            const velocidadeInput = document.getElementById('velocidade-input');
+            const resultadoDiv = document.getElementById('resultado');
+            
+            
+            const limite = 80; 
+            const velocidade = Number(velocidadeInput.value);
+
+            
+            resultadoDiv.innerHTML = ''; 
+
+            
+            const pVelocidade = document.createElement('p');
+            pVelocidade.innerHTML = `Sua Velocidade atual é de <span id="velocidade-atual">${velocidade} km/h</span>`;
+            resultadoDiv.appendChild(pVelocidade);
+
+            if (velocidade > limite) {
+                const pMulta = document.createElement('p');
+                pMulta.classList.add('multado');
+                pMulta.innerHTML = 'Você está **MULTADO**! por excesso de velocidade';
+                resultadoDiv.appendChild(pMulta);
+            } else {
+                const pOk = document.createElement('p');
+                pOk.innerHTML = 'Você está dentro do limite de velocidade. Dirija com atenção.';
+                resultadoDiv.appendChild(pOk);
+            }
+            
+
+            const pDica = document.createElement('p');
+            pDica.innerHTML = 'Dirija sempre com cinto e segurança';
+            resultadoDiv.appendChild(pDica);
+        }
+
+        
+        document.addEventListener('DOMContentLoaded', () => {
+             verificarVelocidade(); 
+        });
+
+    </script>
+</body>
+</html>
